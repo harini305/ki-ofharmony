@@ -115,6 +115,38 @@ p {
   overflow: clip;
 }
 
+.about-main-image {
+  --image-shape: 50% 50% 16% 16% / 42% 42% 16% 16%;
+}
+
+.about-inset-image {
+  --image-shape: 65% 35% 60% 40% / 45% 60% 40% 55%;
+}
+
+.reiki-visual {
+  --image-shape: 68% 18% 68% 18% / 55% 22% 55% 22%;
+}
+
+.featured-class-image {
+  --image-shape: 48% 52% 44% 56% / 62% 48% 52% 38%;
+}
+
+.class-thumb {
+  --image-shape: 50% 50% 20% 20% / 40% 40% 20% 20%;
+}
+
+.schedule-visual {
+  --image-shape: 50% 50% 12% 12% / 68% 68% 18% 18%;
+}
+
+.gallery-frame {
+  --image-shape: 42% 58% 48% 52% / 58% 44% 56% 42%;
+}
+
+.contact-image {
+  --image-shape: 50% 50% 16% 16% / 58% 58% 20% 20%;
+}
+
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -173,7 +205,7 @@ p {
 .desktop-nav a::before {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: currentColor;
   content: "";
   opacity: 0;
@@ -248,7 +280,7 @@ p {
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--accent);
   cursor: pointer;
 }
@@ -476,7 +508,7 @@ p {
   width: min(40vw, 61vh);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   transform: translateY(-50%);
   background: var(--mist);
 }
@@ -503,7 +535,7 @@ p {
   aspect-ratio: 1;
   overflow: hidden;
   border: 8px solid var(--cream);
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--mist);
 }
 
@@ -603,7 +635,7 @@ p {
   width: min(38vw, 46vh);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--forest-mid);
 }
 
@@ -711,7 +743,7 @@ p {
   width: min(26vw, 32vh);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--mist);
 }
 
@@ -758,7 +790,7 @@ p {
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--mist);
 }
 
@@ -802,7 +834,7 @@ p {
   width: min(46vw, 64vh);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--forest);
 }
 
@@ -894,7 +926,7 @@ p {
   padding: 3px;
   overflow: hidden;
   border: 3px solid transparent;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: transparent;
   cursor: pointer;
   transition:
@@ -912,7 +944,7 @@ p {
 
 .gallery-thumbnails img {
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
 }
 
 .gallery-caption {
@@ -930,7 +962,7 @@ p {
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--mist);
   cursor: pointer;
   isolation: isolate;
@@ -982,7 +1014,7 @@ p {
   aspect-ratio: 1;
   margin-bottom: 18px;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   background: var(--mist);
 }
 
@@ -1112,7 +1144,7 @@ p {
   height: 58px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--image-shape, 50%);
   color: var(--white);
   background: var(--whatsapp);
   transition:

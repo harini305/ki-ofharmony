@@ -158,6 +158,7 @@ function Gallery() {
   const [active, setActive] = useState(0);
   const galleryRef = useRef(null);
   const activeRef = useRef(0);
+  const scrollTriggerRef = useRef(null);
 
   const show = (index) => {
     const next = (index + galleryImages.length) % galleryImages.length;
@@ -165,16 +166,29 @@ function Gallery() {
     setActive(next);
   };
 
+  const goTo = (index) => {
+    const next = (index + galleryImages.length) % galleryImages.length;
+    const trigger = scrollTriggerRef.current;
+    if (trigger) {
+      const progress = next / (galleryImages.length - 1);
+      window.scrollTo({
+        top: trigger.start + (trigger.end - trigger.start) * progress,
+        behavior: "smooth",
+      });
+    }
+    show(next);
+  };
+
   useEffect(() => {
     const node = galleryRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!node || reduceMotion) return undefined;
+    const autoplay = window.matchMedia("(max-width: 900px) and (prefers-reduced-motion: no-preference)");
+    if (!node) return undefined;
 
     let interval;
     const observer = new IntersectionObserver(
       ([entry]) => {
         window.clearInterval(interval);
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && autoplay.matches) {
           interval = window.setInterval(() => show(activeRef.current + 1), 3600);
         }
       },
@@ -186,6 +200,38 @@ function Gallery() {
       window.clearInterval(interval);
     };
   }, []);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        const section = galleryRef.current.closest("section");
+        const trigger = ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: () => `+=${window.innerHeight}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const next = Math.round(self.progress * (galleryImages.length - 1));
+            if (next !== activeRef.current) {
+              activeRef.current = next;
+              setActive(next);
+            }
+          },
+        });
+        scrollTriggerRef.current = trigger;
+        return () => {
+          scrollTriggerRef.current = null;
+          trigger.kill();
+        };
+      });
+      return () => media.revert();
+    },
+    { scope: galleryRef },
+  );
 
   return (
     <div className="gallery-layout" ref={galleryRef}>
@@ -202,7 +248,7 @@ function Gallery() {
               className={index === active ? "is-active" : ""}
               aria-label={`Show ${image.caption.toLowerCase()}`}
               aria-pressed={index === active}
-              onClick={() => show(index)}
+              onClick={() => goTo(index)}
             >
               <Image src={image.src} alt="" fill sizes="64px" />
             </button>
@@ -215,7 +261,7 @@ function Gallery() {
       <button
         className="gallery-frame"
         type="button"
-        onClick={() => show(active + 1)}
+        onClick={() => goTo(active + 1)}
         aria-label="Show the next photograph"
         data-reveal
       >
@@ -382,38 +428,90 @@ export default function Site() {
           onLeaveBack: () => slideshow.pause(),
         });
 
+        gsap.to(".hero-media", {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+        });
+        gsap.to(".hero-content", {
+          y: -40,
+          opacity: 0.15,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "20% top", end: "60% top", scrub: true },
+        });
+
         gsap.utils.toArray("[data-reveal]").forEach((element) => {
           if (element.getBoundingClientRect().top < window.innerHeight) return;
           gsap.fromTo(
             element,
-            { y: 24, opacity: 0 },
+            { y: 48, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.8,
+              duration: 0.9,
               ease: "power3.out",
               scrollTrigger: { trigger: element, start: "top 88%", once: true },
             },
           );
-          gsap.delayedCall(2, () => gsap.set(element, { y: 0, opacity: 1 }));
+          gsap.delayedCall(2.5, () => gsap.set(element, { y: 0, opacity: 1 }));
         });
 
         gsap.utils.toArray("[data-reveal-group]").forEach((group) => {
           gsap.fromTo(
             group.children,
-            { y: 18, opacity: 0 },
+            { y: 32, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.7,
-              stagger: 0.07,
+              duration: 0.85,
+              stagger: 0.09,
               ease: "power3.out",
               scrollTrigger: { trigger: group, start: "top 86%", once: true },
             },
           );
-          gsap.delayedCall(2, () => gsap.set(group.children, { y: 0, opacity: 1 }));
+          gsap.delayedCall(2.5, () => gsap.set(group.children, { y: 0, opacity: 1 }));
         });
+
+        gsap.utils
+          .toArray(".about-main-image, .reiki-visual, .featured-class-image, .schedule-visual, .gallery-frame")
+          .forEach((element) => {
+            gsap.fromTo(
+              element,
+              { clipPath: "inset(12% 8% 0% 8%)" },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 1.15,
+                ease: "power3.out",
+                scrollTrigger: { trigger: element, start: "top 90%", once: true },
+              },
+            );
+          });
       });
+
+      media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".about-inset-image",
+          { yPercent: 8 },
+          { yPercent: -8, ease: "none", scrollTrigger: { trigger: "#about", start: "top bottom", end: "bottom top", scrub: 1 } },
+        );
+        gsap.fromTo(
+          ".reiki-visual",
+          { rotation: -3, scale: 0.96 },
+          { rotation: 0, scale: 1, ease: "none", scrollTrigger: { trigger: "#reiki", start: "top 85%", end: "center center", scrub: 1 } },
+        );
+        gsap.fromTo(
+          ".featured-class-image",
+          { yPercent: 8 },
+          { yPercent: -8, ease: "none", scrollTrigger: { trigger: "#yoga", start: "top bottom", end: "bottom top", scrub: 1 } },
+        );
+        gsap.fromTo(
+          ".schedule-visual",
+          { yPercent: 6 },
+          { yPercent: -6, ease: "none", scrollTrigger: { trigger: "#schedule", start: "top bottom", end: "bottom top", scrub: 1 } },
+        );
+      });
+
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
       return () => media.revert();
     },
     { scope: root },

@@ -567,9 +567,9 @@ export default function Site() {
           );
         });
         gsap.fromTo(
-          ".reiki-media",
-          { scale: 0.97 },
-          { scale: 1, ease: "none", scrollTrigger: { trigger: "#reiki", start: "top 85%", end: "center center", scrub: 1 } },
+          ".reiki-visual img",
+          { scale: 1.04 },
+          { scale: 1.08, ease: "none", scrollTrigger: { trigger: "#reiki", start: "top bottom", end: "bottom top", scrub: 1 } },
         );
       });
 

@@ -2496,3 +2496,92 @@ p {
 .gallery-section {
   margin-top: var(--section-gap) !important;
 }
+
+
+@media (min-width: 901px) {
+  .about-grid,
+  .reiki-layout,
+  .schedule-grid,
+  .gallery-layout {
+    align-items: stretch;
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .training-grid {
+    flex: 1;
+    align-items: stretch;
+  }
+
+  .training-grid > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--paper);
+  }
+
+  .reiki-media {
+    height: auto;
+    min-height: 0;
+  }
+
+  .reiki-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reiki-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .reiki-content > .button {
+    align-self: flex-start;
+  }
+
+  .schedule-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .schedule-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: var(--forest);
+  }
+
+  .schedule-copy > .button {
+    align-self: flex-start;
+  }
+
+  .gallery-copy {
+    justify-content: flex-start;
+  }
+
+  .gallery-secondary {
+    flex: 1;
+    height: auto;
+    min-height: 120px;
+  }
+}
+
+
+@media (min-width: 901px) {
+  .about-visual,
+  .schedule-visual,
+  .gallery-frame {
+    height: 100%;
+    min-height: 0;
+  }
+}

@@ -371,7 +371,7 @@ function ContactForm() {
           <input name="email" type="email" autoComplete="email" required />
         </label>
       </div>
-      <label>
+      <label className="interest-field">
         I’m interested in
         <select name="interest" defaultValue="Reiki session">
           <option>Reiki session</option>
@@ -382,7 +382,7 @@ function ContactForm() {
           <option>General enquiry</option>
         </select>
       </label>
-      <label>
+      <label className="message-field">
         Your message
         <textarea name="message" rows="4" required />
       </label>
@@ -397,6 +397,7 @@ function ContactForm() {
 export default function Site() {
   const root = useRef(null);
   const footerRef = useRef(null);
+  const heroSlideshowRef = useRef(null);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -458,6 +459,21 @@ export default function Site() {
     return () => observer.disconnect();
   }, []);
 
+  const selectHeroSlide = (index) => {
+    const slides = gsap.utils.toArray(".hero-frame", root.current);
+    const buttons = gsap.utils.toArray(".hero-slide-controls button", root.current);
+    const slideshow = heroSlideshowRef.current;
+    if (slideshow) slideshow.seek(`slide-${index}`).pause();
+    gsap.set(slides, { opacity: 0 });
+    gsap.set(slides[index], { opacity: 1 });
+    buttons.forEach((button, buttonIndex) => {
+      const selected = buttonIndex === index;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    if (slideshow) slideshow.play();
+  };
+
   useGSAP(
     () => {
       const media = gsap.matchMedia();
@@ -480,6 +496,20 @@ export default function Site() {
           );
           slideshow.to(slides[next], { opacity: 1, duration: 1.5, ease: "sine.inOut" }, `${label}+=5`);
           slideshow.to(slide, { opacity: 0, duration: 1.5, ease: "sine.inOut" }, `${label}+=5`);
+        });
+
+        heroSlideshowRef.current = slideshow;
+        let currentHero = 0;
+        const heroButtons = gsap.utils.toArray(".hero-slide-controls button");
+        slideshow.eventCallback("onUpdate", () => {
+          const next = Math.floor(slideshow.time() / 6.5) % slides.length;
+          if (next === currentHero) return;
+          currentHero = next;
+          heroButtons.forEach((button, index) => {
+            const selected = index === next;
+            button.classList.toggle("is-active", selected);
+            button.setAttribute("aria-pressed", String(selected));
+          });
         });
 
         ScrollTrigger.create({
@@ -550,6 +580,24 @@ export default function Site() {
               },
             );
           });
+
+        gsap.utils
+          .toArray(".about-side-images, .reiki-side-images, .schedule-secondary, .contact-media")
+          .forEach((group) => {
+            gsap.fromTo(
+              group.children,
+              { y: 32, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                stagger: 0.12,
+                ease: "power3.out",
+                scrollTrigger: { trigger: group, start: "top 88%", once: true },
+              },
+            );
+            gsap.delayedCall(2.5, () => gsap.set(group.children, { y: 0, opacity: 1 }));
+          });
       });
 
       media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
@@ -574,7 +622,10 @@ export default function Site() {
       });
 
       document.fonts.ready.then(() => ScrollTrigger.refresh());
-      return () => media.revert();
+      return () => {
+        heroSlideshowRef.current = null;
+        media.revert();
+      };
     },
     { scope: root },
   );
@@ -623,6 +674,20 @@ export default function Site() {
               <Link className="button button-outline" href="#contact" prefetch={false}>
                 Book with Naomi
               </Link>
+            </div>
+            <div className="hero-slide-controls" aria-label="Choose a hero photograph" data-hero>
+              {heroImages.map((image, index) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  className={index === 0 ? "is-active" : ""}
+                  aria-label={`Show ${image.alt}`}
+                  aria-pressed={index === 0}
+                  onClick={() => selectHeroSlide(index)}
+                >
+                  <span aria-hidden="true" />
+                </button>
+              ))}
             </div>
           </div>
         </section>

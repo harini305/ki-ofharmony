@@ -2585,3 +2585,246 @@ p {
     min-height: 0;
   }
 }
+
+
+.contact-section {
+  background: var(--paper);
+}
+
+.contact-grid {
+  width: min(100%, 1500px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: clamp(24px, 3vh, 36px) var(--gutter);
+}
+
+.contact-copy {
+  height: auto;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+.contact-media {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  height: 120px;
+  margin: 0;
+}
+
+.contact-image {
+  height: 120px;
+}
+
+.contact-copy h2 {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: var(--ink);
+}
+
+.contact-copy > p {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.contact-links {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.contact-form {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 16px 20px;
+  padding: 28px;
+  border-radius: 24px;
+  color: var(--white);
+  background: var(--forest-mid);
+}
+
+.contact-form .form-row {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.contact-form .interest-field {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.contact-form .message-field {
+  grid-column: 2;
+  grid-row: 2 / 5;
+  height: 100%;
+}
+
+.contact-form .form-submit {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+}
+
+.contact-form .form-note {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
+  color: var(--mist);
+  text-align: left;
+}
+
+.contact-form label {
+  color: var(--white);
+}
+
+.contact-form .message-field textarea {
+  flex: 1;
+  height: 100%;
+  min-height: 150px;
+  max-height: none;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    height: auto;
+    padding: 32px var(--gutter);
+  }
+
+  .contact-copy {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .contact-links {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .contact-form {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+  }
+
+  .contact-form .message-field textarea {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-media,
+  .contact-copy h2,
+  .contact-copy > p,
+  .contact-links {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .contact-media {
+    height: 130px;
+    margin-bottom: 16px;
+  }
+
+  .contact-image {
+    height: 130px;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    margin-top: 16px;
+  }
+
+  .contact-form {
+    padding: 22px;
+    border-radius: 20px;
+  }
+}
+
+
+.hero-slide-controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.hero-slide-controls button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease;
+}
+
+.hero-slide-controls button span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.hero-slide-controls button.is-active {
+  background: var(--accent);
+}
+
+.hero-slide-controls button.is-active span {
+  background: var(--forest);
+}
+
+.hero-slide-controls button:active {
+  transform: scale(0.94);
+}
+
+.hero [data-hero]:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-slide-controls button:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-slide-controls {
+    margin-top: 16px;
+  }
+
+  .hero-slide-controls button {
+    width: 36px;
+    height: 36px;
+  }
+}

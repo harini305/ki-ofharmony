@@ -113,17 +113,27 @@ function ReikiExplorer() {
 
   return (
     <div className="reiki-layout">
-      <div className="reiki-visual" data-reveal>
-        {reikiOptions.map((item, index) => (
-          <Image
-            key={item.name}
-            className={index === active ? "is-active" : ""}
-            src={item.image}
-            alt={index === active ? item.alt : ""}
-            fill
-            sizes="(max-width: 800px) 80vw, 42vw"
-          />
-        ))}
+      <div className="reiki-media" data-reveal>
+        <div className="reiki-visual">
+          {reikiOptions.map((item, index) => (
+            <Image
+              key={item.name}
+              className={index === active ? "is-active" : ""}
+              src={item.image}
+              alt={index === active ? item.alt : ""}
+              fill
+              sizes="(max-width: 800px) 80vw, 36vw"
+            />
+          ))}
+        </div>
+        <div className="reiki-side-images">
+          <div>
+            <Image src="/images/hero-sound.webp" alt="Hands-on Reiki treatment" fill sizes="180px" />
+          </div>
+          <div>
+            <Image src="/images/meditation-yoga.webp" alt="Crystal singing bowls and plants" fill sizes="180px" />
+          </div>
+        </div>
       </div>
       <div className="reiki-content" data-reveal>
         <div className="reiki-tabs" role="tablist" aria-label="Reiki offerings">
@@ -149,6 +159,10 @@ function ReikiExplorer() {
         <Link className="button button-light" href="#contact" prefetch={false}>
           Enquire about Reiki
         </Link>
+        <blockquote className="reiki-quote">
+          “It is a practice that relieves not only the external, physical sufferings, but the internal sufferings and obscuration of humankind.”
+          <cite>Dr. Usui</cite>
+        </blockquote>
       </div>
     </div>
   );
@@ -257,6 +271,9 @@ function Gallery() {
         <p className="gallery-caption" aria-live="polite">
           {galleryImages[active].caption}
         </p>
+        <div className="gallery-secondary">
+          <Image src="/images/yoga-studio.webp" alt="Naomi guiding a yoga practice in a sunlit studio" fill sizes="360px" />
+        </div>
       </div>
       <button
         className="gallery-frame"
@@ -276,6 +293,53 @@ function Gallery() {
           />
         ))}
       </button>
+    </div>
+  );
+}
+
+function YogaExplorer() {
+  const [active, setActive] = useState(0);
+  const selected = yogaClasses[active];
+
+  return (
+    <div className="yoga-layout">
+      <article className="featured-class" data-reveal>
+        <div className="featured-class-image">
+          {yogaClasses.map((item, index) => (
+            <Image
+              key={item.name}
+              className={index === active ? "is-active" : ""}
+              src={item.image}
+              alt={index === active ? item.alt : ""}
+              fill
+              sizes="(max-width: 800px) 80vw, 38vw"
+            />
+          ))}
+        </div>
+        <div className="featured-class-copy">
+          <h3>{selected.name}</h3>
+          <p>{selected.description} {selected.level}.</p>
+        </div>
+      </article>
+      <div className="class-list" aria-label="Choose a yoga class" data-reveal-group>
+        {yogaClasses.map((item, index) => (
+          <button
+            key={item.name}
+            type="button"
+            className={`class-row ${index === active ? "is-active" : ""}`}
+            aria-pressed={index === active}
+            onClick={() => setActive(index)}
+          >
+            <span className="class-thumb">
+              <Image src={item.image} alt="" fill sizes="132px" />
+            </span>
+            <span className="class-row-copy">
+              <span className="class-name">{item.name}</span>
+              <span className="class-row-level">{item.level}</span>
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -489,25 +553,23 @@ export default function Site() {
       });
 
       media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        [".about-main-image img", ".featured-class-image img", ".schedule-main-image img"].forEach((selector) => {
+          const image = document.querySelector(selector);
+          gsap.fromTo(
+            selector,
+            { yPercent: -3, scale: 1.08 },
+            {
+              yPercent: 3,
+              scale: 1.08,
+              ease: "none",
+              scrollTrigger: { trigger: image.closest("section"), start: "top bottom", end: "bottom top", scrub: 1 },
+            },
+          );
+        });
         gsap.fromTo(
-          ".about-inset-image",
-          { yPercent: 8 },
-          { yPercent: -8, ease: "none", scrollTrigger: { trigger: "#about", start: "top bottom", end: "bottom top", scrub: 1 } },
-        );
-        gsap.fromTo(
-          ".reiki-visual",
-          { rotation: -3, scale: 0.96 },
-          { rotation: 0, scale: 1, ease: "none", scrollTrigger: { trigger: "#reiki", start: "top 85%", end: "center center", scrub: 1 } },
-        );
-        gsap.fromTo(
-          ".featured-class-image",
-          { yPercent: 8 },
-          { yPercent: -8, ease: "none", scrollTrigger: { trigger: "#yoga", start: "top bottom", end: "bottom top", scrub: 1 } },
-        );
-        gsap.fromTo(
-          ".schedule-visual",
-          { yPercent: 6 },
-          { yPercent: -6, ease: "none", scrollTrigger: { trigger: "#schedule", start: "top bottom", end: "bottom top", scrub: 1 } },
+          ".reiki-media",
+          { scale: 0.97 },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: "#reiki", start: "top 85%", end: "center center", scrub: 1 } },
         );
       });
 
@@ -576,13 +638,23 @@ export default function Site() {
                   sizes="(max-width: 800px) 80vw, 40vw"
                 />
               </div>
-              <div className="about-inset-image">
-                <Image
-                  src="/images/reiki-hands.webp"
-                  alt="Hands resting in meditation"
-                  fill
-                  sizes="180px"
-                />
+              <div className="about-side-images">
+                <div className="about-inset-image">
+                  <Image
+                    src="/images/reiki-hands.webp"
+                    alt="Hands resting in meditation"
+                    fill
+                    sizes="240px"
+                  />
+                </div>
+                <div className="about-third-image">
+                  <Image
+                    src="/images/naomi-portrait.webp"
+                    alt="Plants, flowers and incense arranged for a ritual"
+                    fill
+                    sizes="240px"
+                  />
+                </div>
               </div>
             </div>
             <div className="about-copy" data-reveal-group>
@@ -636,35 +708,7 @@ export default function Site() {
                 Movement, breathing, sound and self-awareness create a practice beyond the pose.
               </p>
             </div>
-            <div className="yoga-layout">
-              <article className="featured-class" data-reveal>
-                <div className="featured-class-image">
-                  <Image
-                    src={yogaClasses[0].image}
-                    alt={yogaClasses[0].alt}
-                    fill
-                    sizes="(max-width: 800px) 72vw, 30vw"
-                  />
-                </div>
-                <div>
-                  <h3>{yogaClasses[0].name}</h3>
-                  <p>{yogaClasses[0].description} {yogaClasses[0].level}.</p>
-                </div>
-              </article>
-              <div className="class-list" data-reveal-group>
-                {yogaClasses.slice(1).map((item) => (
-                  <article className="class-row" key={item.name}>
-                    <div className="class-thumb">
-                      <Image src={item.image} alt={item.alt} fill sizes="132px" />
-                    </div>
-                    <div>
-                      <h3>{item.name}</h3>
-                      <p>{item.description} {item.level}.</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+            <YogaExplorer />
             <div className="yoga-action" data-reveal>
               <Link className="button button-dark" href="#contact" prefetch={false}>
                 Find your class
@@ -676,12 +720,22 @@ export default function Site() {
         <section className="view schedule-section" id="schedule">
           <div className="section-shell schedule-grid">
             <div className="schedule-visual" data-reveal>
-              <Image
-                src="/images/schedule-space.webp"
-                alt="A calm sunset over the ocean"
-                fill
-                sizes="(max-width: 800px) 90vw, 46vw"
-              />
+              <div className="schedule-main-image">
+                <Image
+                  src="/images/schedule-space.webp"
+                  alt="A calm sunset over the ocean"
+                  fill
+                  sizes="(max-width: 800px) 90vw, 42vw"
+                />
+              </div>
+              <div className="schedule-secondary">
+                <div>
+                  <Image src="/images/yoga-nature.webp" alt="A group yoga practice" fill sizes="220px" />
+                </div>
+                <div>
+                  <Image src="/images/sound-session.webp" alt="Yoga beside the ocean at dusk" fill sizes="220px" />
+                </div>
+              </div>
             </div>
             <div className="schedule-copy" data-reveal-group>
               <h2>Find your inner peace</h2>
@@ -710,13 +764,23 @@ export default function Site() {
         <section className="contact-section" id="contact">
           <div className="section-shell contact-grid">
             <div className="contact-copy" data-reveal-group>
-              <div className="contact-image">
-                <Image
-                  src="/images/yoga-detail.webp"
-                  alt="Naomi practising yoga among tropical trees"
-                  fill
-                  sizes="180px"
-                />
+              <div className="contact-media">
+                <div className="contact-image">
+                  <Image
+                    src="/images/yoga-detail.webp"
+                    alt="Naomi practising yoga among tropical trees"
+                    fill
+                    sizes="220px"
+                  />
+                </div>
+                <div className="contact-image">
+                  <Image
+                    src="/images/hero-pool.webp"
+                    alt="Tree pose above a pool surrounded by palms"
+                    fill
+                    sizes="220px"
+                  />
+                </div>
               </div>
               <h2>Begin with a conversation</h2>
               <p>

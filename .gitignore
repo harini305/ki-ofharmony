@@ -3,6 +3,10 @@ node_modules/
 out/
 source-assets/
 .taste-skill/
+docs/
+design-backups/
+content-review.md
+.env*
 *.log
 .DS_Store
 .vercel

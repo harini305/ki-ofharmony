@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.taste-skill/
+source-assets/
+docs/
+design-backups/
+scripts/
+content-review.md
+.env*
+.vercel
+*.log

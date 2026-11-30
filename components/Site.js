@@ -829,25 +829,7 @@ export default function Site() {
         <section className="contact-section" id="contact">
           <div className="section-shell contact-grid">
             <div className="contact-copy" data-reveal-group>
-              <div className="contact-media">
-                <div className="contact-image">
-                  <Image
-                    src="/images/yoga-detail.webp"
-                    alt="Naomi practising yoga among tropical trees"
-                    fill
-                    sizes="220px"
-                  />
-                </div>
-                <div className="contact-image">
-                  <Image
-                    src="/images/hero-pool.webp"
-                    alt="Tree pose above a pool surrounded by palms"
-                    fill
-                    sizes="220px"
-                  />
-                </div>
-              </div>
-              <h2>Begin with a conversation</h2>
+              <h2>Talk with Naomi</h2>
               <p>
                 Book your Reiki session, Reiki Level 1 course or yoga class directly with Naomi.
               </p>
@@ -859,6 +841,24 @@ export default function Site() {
               </div>
             </div>
             <ContactForm />
+            <div className="contact-media">
+              <div className="contact-image">
+                <Image
+                  src="/images/yoga-detail.webp"
+                  alt="Naomi practising yoga among tropical trees"
+                  fill
+                  sizes="(max-width: 900px) 50vw, 42vw"
+                />
+              </div>
+              <div className="contact-image">
+                <Image
+                  src="/images/hero-pool.webp"
+                  alt="Tree pose above a pool surrounded by palms"
+                  fill
+                  sizes="(max-width: 900px) 50vw, 42vw"
+                />
+              </div>
+            </div>
           </div>
         </section>
       </main>
